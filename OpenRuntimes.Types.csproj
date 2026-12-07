@@ -6,7 +6,7 @@
     <RootNamespace>DotNetRuntime</RootNamespace>
 
     <PackageId>OpenRuntimes.Types</PackageId>
-    <Version>0.0.1</Version>
+    <Version>0.1.0</Version>
     <Authors>Open Runtimes</Authors>
     <Description>Types for .NET Open Runtime</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
@@ -18,4 +18,8 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
   </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
 </Project>
