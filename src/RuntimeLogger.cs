@@ -53,8 +53,19 @@ namespace DotNetRuntime
                     this.id = id;
                 }
 
-                this.streamLogs = new StreamWriter("/mnt/logs/" + this.id + "_logs.log", true);
-                this.streamErrors = new StreamWriter("/mnt/logs/" + this.id + "_errors.log", true);
+                // Log stream
+                String logsDirectory = Environment.GetEnvironmentVariable("OPEN_RUNTIMES_LOGS_DIRECTORY") ?? "/mnt/logs";
+                if (!string.IsNullOrEmpty(logsDirectory))
+                {
+                    this.streamLogs = new StreamWriter(
+                        logsDirectory + "/" + this.id + "_logs.log",
+                        true
+                    );
+                    this.streamErrors = new StreamWriter(
+                        logsDirectory + "/" + this.id + "_errors.log",
+                        true
+                    );
+                }
             }
         }
 
