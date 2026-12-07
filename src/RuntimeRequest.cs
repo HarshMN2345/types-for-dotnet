@@ -1,4 +1,6 @@
+using Microsoft.AspNetCore.Http;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace DotNetRuntime
 {
@@ -13,6 +15,9 @@ namespace DotNetRuntime
         public string QueryString { get; private set; }
         public string Url { get; private set; }
         public Dictionary<string, string> Headers { get; private set; }
+
+        // The underlying ASP.NET Core HttpRequest, see context.Req.Raw
+        public HttpRequest Raw { get; private set; }
 
         public object Body
         {
@@ -55,9 +60,11 @@ namespace DotNetRuntime
             string queryString,
             string url,
             Dictionary<string, string> headers,
-            byte[] bodyBinary
+            byte[] bodyBinary,
+            HttpRequest raw
         )
         {
+            Raw = raw;
             BodyBinary = bodyBinary;
             Headers = headers;
             Method = method;
